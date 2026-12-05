@@ -1,0 +1,387 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --color-emergency: var(--emergency);
+  --color-emergency-foreground: var(--emergency-foreground);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-success: var(--success);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+ * Life Link: medical scrubs palette
+ *
+ *   Page background  muted sage green   (about #A2C5AB)
+ *   Cards            pale sage          (about #DDEAE0)  lighter than the page, so they stand out
+ *   Secondary cards  pastel pink        (about #EED9E1)
+ *   Headings         dark forest green  (about #0B2C20)
+ *   Body text        dark forest green  (about #143525)
+ *   Primary buttons  muted emerald      (about #156141) with warm near-white text
+ *   SOS / emergency  muted coral rose   (about #973243) with near-white text
+ *
+ * Every text/background pair below was checked against the WCAG contrast
+ * minimum (4.5:1 for small text). The notes next to each colour say how it is used.
+ *
+ * ONE block is used for both :root and .dark. That is deliberate: it makes it
+ * impossible for the two to drift apart, so the old dark theme can never come back
+ * by accident if something adds the "dark" class to the page.
+ */
+
+:root,
+.dark {
+  color-scheme: light;
+  --radius: 1rem;
+
+  /* Page and text */
+  --background: oklch(0.79 0.052 153);           /* muted sage page background */
+  --foreground: oklch(0.30 0.05 160);            /* body text: dark forest green */
+  --heading: oklch(0.265 0.045 165);             /* headings: slightly deeper forest green */
+
+  /* Cards and floating panels (lighter than the page so they stand out) */
+  --card: oklch(0.925 0.02 152);
+  --card-foreground: oklch(0.30 0.05 160);
+  --popover: oklch(0.968 0.01 130);              /* warm, slightly tinted white */
+  --popover-foreground: oklch(0.30 0.05 160);
+
+  /* Primary action: muted emerald, near-white text (7.0:1) */
+  --primary: oklch(0.44 0.09 160);
+  --primary-foreground: oklch(0.98 0.008 100);
+
+  /* Secondary surfaces: pastel pink with dark green text */
+  --secondary: oklch(0.905 0.026 352);
+  --secondary-foreground: oklch(0.28 0.05 160);
+
+  /* Quiet surfaces and supporting text (dark green-grey, not light grey) */
+  --muted: oklch(0.87 0.028 152);
+  --muted-foreground: oklch(0.34 0.045 158);
+
+  /* Hover / highlight: stronger pastel pink */
+  --accent: oklch(0.87 0.05 352);
+  --accent-foreground: oklch(0.27 0.05 165);
+
+  --destructive: oklch(0.41 0.14 24);
+  --destructive-foreground: oklch(0.985 0.005 20);
+
+  /* SOS and emergency: muted coral rose, near-white text (7.0:1) */
+  --emergency: oklch(0.47 0.135 14);
+  --emergency-foreground: oklch(0.985 0.005 20);
+
+  /* Legacy name from the first version. It is now a deep emerald green, used for the dark
+     bands (header, footer, stats strip), always paired with near-white text (at least 6:1). */
+  --navy: oklch(0.34 0.06 162);
+  --navy-foreground: oklch(0.975 0.01 130);
+
+  --success: oklch(0.40 0.095 155);
+
+  /* Lines: borders are soft, form-field outlines are stronger so fields are easy to see */
+  --border: oklch(0.70 0.04 153);
+  --input: oklch(0.50 0.055 155);
+  --ring: oklch(0.44 0.09 160);
+
+  --shadow-card:
+    0 1px 2px oklch(0.30 0.05 160 / 0.12),
+    0 12px 28px -14px oklch(0.30 0.05 160 / 0.32);
+  --shadow-sos: 0 0 0 0 oklch(0.70 0.11 14 / 0.5);
+
+  /* Hero: a soft pink glow fading into the sage page. Every stop is light enough
+     that the dark heading and body text stay above 7:1 on top of it. */
+  --gradient-hero: radial-gradient(
+    circle at 80% 20%,
+    oklch(0.88 0.045 352) 0%,
+    oklch(0.83 0.055 153) 48%,
+    oklch(0.79 0.052 153) 100%
+  );
+
+  --chart-1: oklch(0.50 0.09 160);
+  --chart-2: oklch(0.60 0.13 352);
+  --chart-3: oklch(0.50 0.07 215);
+  --chart-4: oklch(0.60 0.11 85);
+  --chart-5: oklch(0.58 0.13 35);
+
+  --sidebar: oklch(0.925 0.02 152);
+  --sidebar-foreground: oklch(0.30 0.05 160);
+  --sidebar-primary: oklch(0.44 0.09 160);
+  --sidebar-primary-foreground: oklch(0.98 0.008 100);
+  --sidebar-accent: oklch(0.87 0.05 352);
+  --sidebar-accent-foreground: oklch(0.27 0.05 165);
+  --sidebar-border: oklch(0.70 0.04 153);
+  --sidebar-ring: oklch(0.44 0.09 160);
+
+  /* Which colour headings use on the surface they sit on (see "Heading colour" below). */
+  --heading-ink: var(--heading);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  button:focus-visible,
+  a[href]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+  /* Checkboxes and radio buttons: use the emerald instead of the browser's default blue. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary);
+  }
+
+  /* Hint text inside empty form fields: Tailwind's default (half-faded text) is too faint
+     on the sage background, so use a dark green-grey that still reads as "hint". */
+  ::placeholder {
+    color: oklch(0.40 0.04 158);
+    opacity: 1;
+  }
+
+  /*
+   * Heading colour
+   *
+   * Headings are always dark forest green, even if an old component still has a light
+   * text class such as text-white on them (that is why this uses !important).
+   *
+   * The one exception is a heading that sits on a genuinely DARK surface (bg-navy, the
+   * emergency/primary colour, or an element you mark with the class "on-dark"). There it
+   * switches to near-white. This works through a CSS variable that is inherited, so the
+   * NEAREST surface always wins: a pale card inside a dark section gets dark headings again.
+   */
+  .bg-navy,
+  [class*="bg-navy/"],
+  [class*="from-navy"],
+  .bg-primary,
+  .bg-emergency,
+  .bg-destructive,
+  .bg-foreground,
+  .on-dark {
+    --heading-ink: var(--navy-foreground);
+  }
+
+  .bg-background,
+  .bg-card,
+  .bg-popover,
+  .bg-secondary,
+  .bg-muted,
+  .bg-accent,
+  .bg-white,
+  .on-light {
+    --heading-ink: var(--heading);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--heading-ink) !important;
+  }
+}
+
+@utility bg-hero { background: var(--gradient-hero); }
+@utility shadow-card { box-shadow: var(--shadow-card); }
+
+@keyframes sos-pulse {
+  0% { box-shadow: 0 0 0 0 oklch(0.70 0.11 14 / 0.3); }
+  70% { box-shadow: 0 0 0 14px oklch(0.70 0.11 14 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.70 0.11 14 / 0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility animate-sos { animation: sos-pulse 2.8s ease-out infinite; }
+@utility animate-fade-up { animation: fade-up 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+
+@keyframes scan-line {
+  0% { top: 4%; }
+  50% { top: 92%; }
+  100% { top: 4%; }
+}
+@utility animate-scan-line { animation: scan-line 2.4s ease-in-out infinite; }
+
+@layer components {
+  main > section,
+  main > div {
+    animation: fade-up 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .page-header-content > * {
+    animation: fade-up 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  .page-header-content > :nth-child(2) { animation-delay: 90ms; }
+  .page-header-content > :nth-child(3) { animation-delay: 160ms; }
+
+  main [class*="bg-card"][class*="rounded-"],
+  main [class*="bg-navy"][class*="rounded-"] {
+    transition:
+      transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      box-shadow 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      border-color 220ms ease,
+      opacity 550ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .mobile-nav {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      max-height 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      opacity 180ms ease,
+      transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      visibility 0s linear 260ms;
+    visibility: hidden;
+  }
+
+  .mobile-nav[data-open="true"] {
+    max-height: 32rem;
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0s;
+    visibility: visible;
+  }
+
+  .mobile-nav a,
+  .mobile-nav > div {
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .mobile-nav[data-open="false"] a,
+  .mobile-nav[data-open="false"] > div {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+html.motion-ready [data-motion-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition-delay: var(--motion-stagger, 0ms);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main [class*="bg-card"][class*="rounded-"]:hover,
+  main [class*="bg-navy"][class*="rounded-"]:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 2px 6px oklch(0.30 0.05 160 / 0.08),
+      0 18px 34px -18px oklch(0.30 0.05 160 / 0.36);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html.motion-ready [data-motion-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Google sign-in button: warm white with dark green text and a clear outline */
+:root {
+  --google-background: oklch(0.985 0.006 100);
+  --google-border: oklch(0.50 0.055 155);
+  --google-foreground: oklch(0.30 0.05 160);
+}
+.google-auth {
+  background: var(--google-background);
+  border-color: var(--google-border);
+  color: var(--google-foreground);
+}
+.google-auth:hover {
+  background: var(--google-background);
+  opacity: 0.9;
+  color: var(--google-foreground);
+}
