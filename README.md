@@ -21,6 +21,7 @@ Main features:
 4. Nearby Help section displaying sample hospitals and emergency facilities.
 5. Medical Profile section containing sample patient information and blood group.
 6. Emergency Contacts section displaying sample contacts.
+7. First-Aid Guide section with an interactive CPR (110 BPM) and calm-breathing pacer ring plus step-by-step emergency instructions.
 
 Important:
 This is an educational prototype, not a real emergency service. Do not contact actual emergency services or send real emergency alerts.
@@ -31,7 +32,7 @@ Start by building the complete frontend with a polished design. Keep the code or
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://lifelink-sos-compass.lovable.app
+**Live app**: https://lifelink-sos-compass.vercel.app/
 
 ## Build with Lovable
 

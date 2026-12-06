@@ -12,6 +12,10 @@ describe("App routing", () => {
     expect(router.matchRoutes("/auth").at(-1)?.routeId).toBe("/auth");
     expect(router.matchRoutes("/reset-password").at(-1)?.routeId).toBe("/reset-password");
   });
+  it("matches /aid for the First-Aid & CPR pacer guide", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/aid").at(-1)?.routeId).toBe("/aid");
+  });
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 

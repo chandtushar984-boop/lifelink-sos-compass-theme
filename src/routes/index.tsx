@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { HeartPulse, Hospital, MapPin, ShieldAlert, Users, Zap } from "lucide-react";
+import { ArrowRight, HeartHandshake, HeartPulse, Hospital, MapPin, ShieldAlert, Users, Zap } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { SosButton } from "@/components/SosButton";
 
 export const Route = createFileRoute("/")({
@@ -21,9 +22,48 @@ const features = [
   { to: "/sos", icon: ShieldAlert, title: "Emergency SOS", text: "One tap to alert responders and loved ones." },
   { to: "/location", icon: MapPin, title: "Live Location", text: "Share exactly where you are, instantly." },
   { to: "/nearby", icon: Hospital, title: "Nearby Help", text: "Find hospitals, ambulances and police nearby." },
+  { to: "/aid", icon: HeartHandshake, title: "First-Aid Guide", text: "CPR & breathing pacer plus emergency steps." },
   { to: "/medical", icon: HeartPulse, title: "Medical Profile", text: "Blood group, allergies and conditions ready." },
   { to: "/contacts", icon: Users, title: "Emergency Contacts", text: "Your trusted people, notified automatically." },
 ] as const;
+
+function MetricValue({ target, suffix, prefix = "" }: { target: number; suffix: string; prefix?: string }) {
+  const [value, setValue] = useState(target);
+  const ref = useRef<HTMLParagraphElement | null>(null);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || hasAnimated.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries[0]?.isIntersecting || hasAnimated.current) return;
+      hasAnimated.current = true;
+      observer.disconnect();
+      const duration = 700;
+      const start = performance.now();
+      const step = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setValue(Math.max(1, Math.round(target * eased)));
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.3 });
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target]);
+
+  return (
+    <p ref={ref} className="font-display text-4xl font-bold text-accent">
+      {prefix}{value}{suffix}
+    </p>
+  );
+}
 
 function Home() {
   return (
@@ -32,6 +72,10 @@ function Home() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:grid-cols-2 md:py-28">
           <div className="animate-fade-up">
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-semibold text-foreground shadow-card">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emergency animate-gps-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emergency" />
+              </span>
               <Zap className="h-3.5 w-3.5 text-emergency" /> Every second counts
             </span>
             <h1 className="mt-5 text-4xl font-bold leading-tight md:text-6xl">
@@ -42,19 +86,21 @@ function Home() {
               medical information so responders can act without delay.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/sos" className="rounded-full bg-emergency px-6 py-3 font-medium text-emergency-foreground transition hover:opacity-90">Try SOS demo</Link>
-              <Link to="/nearby" className="rounded-full border-2 border-foreground/70 px-6 py-3 font-medium text-foreground transition hover:bg-foreground/10">Find nearby help</Link>
+              <Link to="/sos" className="rounded-full bg-emergency px-6 py-3 font-medium text-emergency-foreground transition hover:scale-[1.03] hover:opacity-95 active:scale-95">Try SOS demo</Link>
+              <Link to="/nearby" className="rounded-full border-2 border-foreground/70 px-6 py-3 font-medium text-foreground transition hover:bg-foreground/10 active:scale-95">Find nearby help</Link>
             </div>
           </div>
           <div
-  className="flex flex-col items-center gap-4 animate-fade-up"
-  style={{ animationDelay: "200ms" }}
->
-  <SosButton />
-  <p className="text-sm text-muted-foreground">
-    Demo only · no real alert is sent
-  </p>
-</div>
+            className="flex flex-col items-center gap-4 animate-fade-up"
+            style={{ animationDelay: "200ms" }}
+          >
+            <div className="animate-float-slow">
+              <SosButton />
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Demo only · no real alert is sent
+            </p>
+          </div>
         </div>
       </section>
 
@@ -64,10 +110,13 @@ function Home() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f, i) => (
             <Link key={f.to} to={f.to} style={{ animationDelay: `${i * 80}ms` }}
-              className="group animate-fade-up rounded-3xl border border-border bg-card p-6 shadow-card transition hover:-translate-y-1 hover:border-emergency/40">
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-accent-foreground transition group-hover:bg-emergency group-hover:text-emergency-foreground">
-                <f.icon className="h-6 w-6" />
-              </span>
+              className="group animate-fade-up rounded-3xl border border-border bg-card p-6 shadow-card transition hover:-translate-y-1 hover:border-emergency/40 active:scale-[0.99]">
+              <div className="flex items-center justify-between">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-accent-foreground transition duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-emergency group-hover:text-emergency-foreground">
+                  <f.icon className="h-6 w-6" />
+                </span>
+                <ArrowRight className="h-4 w-4 text-muted-foreground opacity-0 -translate-x-1 transition duration-200 group-hover:translate-x-0 group-hover:text-emergency group-hover:opacity-100" />
+              </div>
               <h3 className="mt-5 text-lg font-semibold">{f.title}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{f.text}</p>
             </Link>
@@ -76,10 +125,10 @@ function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4">
-        <div className="grid gap-6 rounded-3xl bg-navy p-8 text-navy-foreground md:grid-cols-3 md:p-12">
-          {[["8 min", "average delay we aim to cut"], ["1 tap", "to share location & medical info"], ["24/7", "access to nearby facilities"]].map(([n, t]) => (
-            <div key={n}><p className="font-display text-4xl font-bold text-accent">{n}</p><p className="mt-1 text-navy-foreground/70">{t}</p></div>
-          ))}
+        <div className="animate-fade-up grid gap-6 rounded-3xl bg-navy p-8 text-navy-foreground md:grid-cols-3 md:p-12">
+          <div><MetricValue target={8} suffix=" min" /><p className="mt-1 text-navy-foreground/70">average delay we aim to cut</p></div>
+          <div><MetricValue target={1} suffix=" tap" /><p className="mt-1 text-navy-foreground/70">to share location & medical info</p></div>
+          <div><MetricValue target={24} suffix="/7" /><p className="mt-1 text-navy-foreground/70">access to nearby facilities</p></div>
         </div>
       </section>
     </>

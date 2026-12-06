@@ -30,8 +30,8 @@ function Rescuer() {
     <>
       <PageHeader icon={<Siren className="h-3.5 w-3.5" />} eyebrow="Rescuer / Family Dashboard" title="Find out who needs help" text="Scan the patient's Life Link Medical QR to see their blood group, allergies and who to call." />
       <section className="mx-auto max-w-6xl px-4 py-12">
-        <Link to="/scan" className="flex animate-fade-up items-center justify-center gap-3 rounded-3xl bg-emergency py-8 font-display text-2xl font-bold text-emergency-foreground shadow-card transition hover:scale-[1.01] md:text-3xl">
-          <ScanLine className="h-8 w-8" /> SCAN MEDICAL QR
+        <Link to="/scan" className="group flex animate-fade-up items-center justify-center gap-3 rounded-3xl bg-emergency py-8 font-display text-2xl font-bold text-emergency-foreground shadow-card transition hover:scale-[1.01] active:scale-[0.99] md:text-3xl">
+          <ScanLine className="h-8 w-8 transition-transform group-hover:scale-110" /> SCAN MEDICAL QR
         </Link>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl bg-card p-6 shadow-card">
@@ -40,9 +40,9 @@ function Rescuer() {
             <ul className="mt-3 space-y-2">
               {recent.map(({ patient, at }) => (
                 <li key={patient.id}>
-                  <button onClick={() => { rememberScan(patient.id); navigate({ to: "/patient" }); }} className="flex w-full items-center justify-between rounded-2xl bg-muted px-4 py-3 text-left hover:bg-secondary">
+                  <button onClick={() => { rememberScan(patient.id); navigate({ to: "/patient" }); }} className="group flex w-full items-center justify-between rounded-2xl bg-muted px-4 py-3 text-left transition hover:bg-secondary">
                     <span><span className="font-medium">{patient.name}</span> <span className="text-sm text-muted-foreground">· {patient.bloodGroup} · {new Date(at).toLocaleTimeString()}</span></span>
-                    <ChevronRight className="h-4 w-4" />
+                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </button>
                 </li>
               ))}

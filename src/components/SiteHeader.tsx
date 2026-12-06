@@ -10,6 +10,7 @@ const navLinks = [
   { to: "/sos", label: "SOS" },
   { to: "/location", label: "Location" },
   { to: "/nearby", label: "Nearby" },
+  { to: "/aid", label: "First Aid" },
   { to: "/medical", label: "Medical" },
   { to: "/contacts", label: "Contacts" },
   { to: "/dashboard", label: "My QR" },
@@ -21,9 +22,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-navy-foreground/10 bg-navy/95 text-navy-foreground backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-emergency text-emergency-foreground">
-            <HeartPulse className="h-5 w-5" />
+        <Link to="/" className="group flex items-center gap-2 font-display text-lg font-bold">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-emergency text-emergency-foreground transition-transform group-hover:scale-105">
+            <HeartPulse className="h-5 w-5 animate-heartbeat" />
           </span>
           <span className="tracking-wide">LIFE <span className="text-accent">LINK</span></span>
         </Link>
@@ -33,15 +34,15 @@ export function SiteHeader() {
               key={l.to}
               to={l.to}
               activeOptions={{ exact: true }}
-              className="rounded-full px-2.5 py-2 text-sm text-navy-foreground/75 transition hover:bg-navy-foreground/10 hover:text-navy-foreground"
-              activeProps={{ className: "bg-navy-foreground/10 !text-navy-foreground" }}
+              className="rounded-full px-2.5 py-2 text-sm text-navy-foreground/75 transition hover:bg-navy-foreground/10 hover:text-navy-foreground active:scale-95"
+              activeProps={{ className: "bg-navy-foreground/15 !text-navy-foreground shadow-sm" }}
             >
               {l.label}
             </Link>
           ))}
           <AccountControl />
-          <Link to="/scan" className="ml-2 flex items-center gap-1.5 rounded-full bg-emergency px-4 py-2 text-sm font-semibold text-emergency-foreground transition hover:opacity-90">
-            <ScanLine className="h-4 w-4" /> Scan Medical QR
+          <Link to="/scan" className="group ml-2 flex items-center gap-1.5 rounded-full bg-emergency px-4 py-2 text-sm font-semibold text-emergency-foreground transition hover:scale-[1.03] hover:opacity-95 active:scale-95">
+            <ScanLine className="h-4 w-4 transition-transform group-hover:scale-110" /> Scan Medical QR
           </Link>
         </nav>
         <div className="flex items-center gap-3 lg:hidden">

@@ -93,7 +93,11 @@ function ScanPage() {
         <div className="relative mx-auto mt-6 aspect-square w-full overflow-hidden rounded-3xl bg-navy">
           <div id="ll-camera" className="h-full w-full [&_video]:h-full [&_video]:w-full [&_video]:object-cover" />
           {/* Light pink scanning frame, so it stays visible over the camera picture */}
-          <div className="pointer-events-none absolute inset-[12%] rounded-3xl border-4 border-accent/90">
+          <div className="pointer-events-none absolute inset-[12%] rounded-3xl border-4 border-accent/40">
+            <span className="absolute -left-1 -top-1 h-7 w-7 rounded-tl-2xl border-l-4 border-t-4 border-accent animate-pulse" />
+            <span className="absolute -right-1 -top-1 h-7 w-7 rounded-tr-2xl border-r-4 border-t-4 border-accent animate-pulse" />
+            <span className="absolute -bottom-1 -left-1 h-7 w-7 rounded-bl-2xl border-b-4 border-l-4 border-accent animate-pulse" />
+            <span className="absolute -bottom-1 -right-1 h-7 w-7 rounded-br-2xl border-b-4 border-r-4 border-accent animate-pulse" />
             <div className="absolute inset-x-3 h-0.5 animate-scan-line rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
           </div>
           {stage !== "scanning" && (

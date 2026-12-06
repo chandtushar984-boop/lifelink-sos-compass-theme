@@ -70,7 +70,7 @@ function ContactsPage() {
           </button>
           <button onClick={reset} className="rounded-full border border-input px-5 py-3 text-sm font-medium hover:bg-muted">Reset to sample</button>
         </div>
-        {notified && <p className="mt-4 animate-fade-up rounded-2xl bg-accent p-4 text-sm text-accent-foreground">Demo: all {contacts.length} contacts would receive your alert and location. No messages were sent.</p>}
+        {notified && <p className="mt-4 animate-pop-in rounded-2xl bg-accent p-4 text-sm text-accent-foreground">Demo: all {contacts.length} contacts would receive your alert and location. No messages were sent.</p>}
         {editing === "new" && <div className="mt-6"><ContactForm initial={blank} onSave={saveContact} onCancel={() => setEditing(null)} /></div>}
         {contacts.length === 0 && editing !== "new" && <p className="mt-8 text-muted-foreground">No contacts yet. Add someone you trust.</p>}
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -78,18 +78,18 @@ function ContactsPage() {
             editing === i ? (
               <ContactForm key={i} initial={c} onSave={saveContact} onCancel={() => setEditing(null)} />
             ) : (
-              <div key={i} className="flex items-center gap-4 rounded-3xl border border-border bg-card p-5 shadow-card">
+              <div key={i} style={{ animationDelay: `${i * 65}ms` }} className="animate-fade-up flex items-center gap-4 rounded-3xl border border-border bg-card p-5 shadow-card">
                 <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary font-display text-lg font-bold text-primary-foreground">
                   {c.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-2 font-semibold">{c.name} {c.primary && <Star className="h-4 w-4 fill-emergency text-emergency" />}</p>
                   <p className="text-sm text-muted-foreground">{c.relation} · {c.phone}</p>
-                  {called === i && <p className="text-xs text-accent-foreground">Demo — no call placed.</p>}
+                  {called === i && <p className="animate-pop-in text-xs text-accent-foreground">Demo — no call placed.</p>}
                 </div>
-                <button onClick={() => setEditing(i)} aria-label={`Edit ${c.name}`} className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground hover:bg-muted"><Pencil className="h-4 w-4" /></button>
-                <button onClick={() => remove(i)} aria-label={`Remove ${c.name}`} className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground hover:bg-accent hover:text-accent-foreground"><Trash2 className="h-4 w-4" /></button>
-                <button onClick={() => setCalled(i)} aria-label={`Call ${c.name}`} className="grid h-11 w-11 place-items-center rounded-full bg-success/15 text-success transition hover:bg-success hover:text-primary-foreground">
+                <button onClick={() => setEditing(i)} aria-label={`Edit ${c.name}`} className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground hover:bg-muted active:scale-95"><Pencil className="h-4 w-4" /></button>
+                <button onClick={() => remove(i)} aria-label={`Remove ${c.name}`} className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground hover:bg-accent hover:text-accent-foreground active:scale-95"><Trash2 className="h-4 w-4" /></button>
+                <button onClick={() => setCalled(i)} aria-label={`Call ${c.name}`} className="grid h-11 w-11 place-items-center rounded-full bg-success/15 text-success transition hover:scale-105 hover:bg-success hover:text-primary-foreground active:scale-95">
                   <Phone className="h-5 w-5" />
                 </button>
               </div>

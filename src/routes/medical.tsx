@@ -25,8 +25,8 @@ function Tags({ items, tone }: { items: string[]; tone: "red" | "navy" }) {
   if (items.length === 0) return <p className="mt-3 text-sm text-muted-foreground">None</p>;
   return (
     <div className="mt-3 flex flex-wrap gap-2">
-      {items.map((i) => (
-        <span key={i} className={`rounded-full px-3 py-1 text-sm ${tone === "red" ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}>{i}</span>
+        {items.map((i) => (
+        <span key={i} className={`rounded-full px-3 py-1 text-sm transition-transform hover:scale-105 ${tone === "red" ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}>{i}</span>
       ))}
     </div>
   );
@@ -108,7 +108,7 @@ function MedicalPage() {
               <Pencil className="h-4 w-4" /> Edit profile
             </button>
             <button onClick={() => { reset(); setSaved(false); }} className="rounded-full border border-input px-5 py-2.5 text-sm font-medium hover:bg-muted">Reset to sample</button>
-            {saved && <span className="text-sm text-success">Saved on this device ✓</span>}
+            {saved && <span className="animate-pop-in text-sm font-medium text-success">Saved on this device ✓</span>}
           </div>
         )}
       </section>
@@ -122,7 +122,7 @@ function MedicalPage() {
               <h2 className="mt-5 text-2xl font-bold">{p.name}</h2>
               <p className="text-navy-foreground/70">{p.age} yrs · {p.gender}</p>
               <div className="mt-8 rounded-2xl bg-emergency p-6 text-center text-emergency-foreground">
-                <Droplet className="mx-auto h-6 w-6" />
+                <Droplet className="mx-auto h-6 w-6 animate-heartbeat" />
                 <p className="mt-1 text-xs uppercase tracking-wider opacity-80">Blood group</p>
                 <p className="font-display text-5xl font-bold">{p.bloodGroup}</p>
               </div>

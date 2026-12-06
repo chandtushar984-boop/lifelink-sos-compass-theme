@@ -21,7 +21,7 @@ export const Route = createFileRoute("/patient")({
 
 function List({ items, danger }: { items: string[]; danger?: boolean }) {
   if (items.length === 0) return <p className="mt-2 text-muted-foreground">None known</p>;
-  return <ul className="mt-2 flex flex-wrap gap-2">{items.map((i) => <li key={i} className={`rounded-full px-3 py-1 font-medium ${danger ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}>{i}</li>)}</ul>;
+  return <ul className="mt-2 flex flex-wrap gap-2">{items.map((i) => <li key={i} className={`rounded-full px-3 py-1 font-medium transition-transform hover:scale-105 ${danger ? "bg-accent text-accent-foreground" : "bg-secondary text-secondary-foreground"}`}>{i}</li>)}</ul>;
 }
 
 function PatientPage() {
@@ -68,7 +68,7 @@ function PatientPage() {
               <p className="mt-1 text-lg text-muted-foreground">{p.age} years{p.gender ? ` · ${p.gender}` : ""}</p>
             </div>
             <div className="rounded-2xl bg-navy px-8 py-4 text-center text-navy-foreground">
-              <Droplet className="mx-auto h-5 w-5 text-accent" />
+              <Droplet className="mx-auto h-5 w-5 animate-heartbeat text-accent" />
               <p className="text-xs uppercase tracking-wider opacity-70">Blood group</p>
               <p className="font-display text-5xl font-bold">{p.bloodGroup}</p>
             </div>

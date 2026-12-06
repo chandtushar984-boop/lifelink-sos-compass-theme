@@ -125,52 +125,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
-  useEffect(() => {
-    const main = document.querySelector("main");
-    if (!main) return;
-
-    const selector = 'main [class*="bg-card"][class*="rounded-"], main [class*="bg-navy"][class*="rounded-"]';
-    const revealObserver = typeof IntersectionObserver === "undefined"
-      ? null
-      : new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            (entry.target as HTMLElement).dataset["motionReveal"] = "visible";
-            observer.unobserve(entry.target);
-          });
-        }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-
-    const registerCards = (nodes: Iterable<Element>) => {
-      Array.from(nodes).forEach((node, index) => {
-        if (node.hasAttribute("data-motion-reveal")) return;
-        const element = node as HTMLElement;
-        element.dataset["motionReveal"] = revealObserver ? "pending" : "visible";
-        element.style.setProperty("--motion-stagger", `${(index % 5) * 65}ms`);
-        revealObserver?.observe(element);
-      });
-    };
-
-    registerCards(main.querySelectorAll(selector));
-    document.documentElement.classList.add("motion-ready");
-
-    const mutationObserver = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        mutation.addedNodes.forEach((node) => {
-          if (!(node instanceof Element)) return;
-          if (node.matches(selector)) registerCards([node]);
-          registerCards(node.querySelectorAll(selector));
-        });
-      });
-    });
-    mutationObserver.observe(main, { childList: true, subtree: true });
-
-    return () => {
-      mutationObserver.disconnect();
-      revealObserver?.disconnect();
-      document.documentElement.classList.remove("motion-ready");
-    };
-  }, []);
-
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

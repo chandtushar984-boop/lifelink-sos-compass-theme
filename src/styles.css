@@ -263,16 +263,69 @@
 @utility shadow-card { box-shadow: var(--shadow-card); }
 
 @keyframes sos-pulse {
-  0% { box-shadow: 0 0 0 0 oklch(0.70 0.11 14 / 0.3); }
-  70% { box-shadow: 0 0 0 14px oklch(0.70 0.11 14 / 0); }
+  0% { box-shadow: 0 0 0 0 oklch(0.70 0.11 14 / 0.38); }
+  70% { box-shadow: 0 0 0 18px oklch(0.70 0.11 14 / 0); }
   100% { box-shadow: 0 0 0 0 oklch(0.70 0.11 14 / 0); }
+}
+@keyframes sos-ripple {
+  0% { opacity: 0.55; transform: scale(0.95); }
+  75% { opacity: 0; transform: scale(1.42); }
+  100% { opacity: 0; transform: scale(1.42); }
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.13); }
+  24% { transform: scale(1); }
+  36% { transform: scale(1.08); }
+  48% { transform: scale(1); }
 }
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@utility animate-sos { animation: sos-pulse 2.8s ease-out infinite; }
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.84); }
+  70% { opacity: 1; transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes count-tick {
+  0% { opacity: 0.25; transform: scale(1.28); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes gps-ping {
+  0% { opacity: 0.75; transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(2.2); }
+}
+@keyframes eta-progress {
+  0% { width: 12%; }
+  70% { width: 78%; }
+  100% { width: 72%; }
+}
+@keyframes eta-drive {
+  0% { left: 10%; }
+  70% { left: 76%; }
+  100% { left: 70%; }
+}
+@keyframes cpr-beat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  55% { transform: scale(0.96); }
+}
+@utility animate-sos { animation: sos-pulse 2.6s ease-out infinite; }
+@utility animate-sos-ripple { animation: sos-ripple 2.6s cubic-bezier(0.2, 0.75, 0.25, 1) infinite; }
+@utility animate-heartbeat { animation: heartbeat 2.8s ease-in-out infinite; }
 @utility animate-fade-up { animation: fade-up 0.65s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
+@utility animate-pop-in { animation: pop-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility animate-count-tick { animation: count-tick 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility animate-float-slow { animation: float-slow 4.2s ease-in-out infinite; }
+@utility animate-gps-ping { animation: gps-ping 1.9s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@utility animate-eta-progress { animation: eta-progress 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate; }
+@utility animate-eta-drive { animation: eta-drive 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate; }
+@utility animate-cpr-beat { animation: cpr-beat 545ms cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
 @keyframes scan-line {
   0% { top: 4%; }
@@ -297,10 +350,10 @@
   main [class*="bg-card"][class*="rounded-"],
   main [class*="bg-navy"][class*="rounded-"] {
     transition:
-      transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
-      box-shadow 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+      transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 260ms cubic-bezier(0.2, 0.75, 0.25, 1),
       border-color 220ms ease,
-      opacity 550ms cubic-bezier(0.2, 0.75, 0.25, 1);
+      opacity 520ms cubic-bezier(0.2, 0.75, 0.25, 1);
   }
 
   .mobile-nav {
@@ -336,12 +389,6 @@
   }
 }
 
-html.motion-ready [data-motion-reveal="pending"] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition-delay: var(--motion-stagger, 0ms);
-}
-
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   main [class*="bg-card"][class*="rounded-"]:hover,
   main [class*="bg-navy"][class*="rounded-"]:hover {
@@ -361,11 +408,6 @@ html.motion-ready [data-motion-reveal="pending"] {
     scroll-behavior: auto !important;
     transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
-  }
-
-  html.motion-ready [data-motion-reveal="pending"] {
-    opacity: 1;
-    transform: none;
   }
 }
 

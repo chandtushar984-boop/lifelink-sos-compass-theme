@@ -32,7 +32,7 @@ function SosPage() {
         <div className="flex justify-center rounded-3xl bg-card py-16 shadow-card"><SosButton /></div>
         <ol className="space-y-4">
           {steps.map(([t, d], i) => (
-            <li key={t} className="flex gap-4 rounded-2xl border border-border bg-card p-5">
+            <li key={t} style={{ animationDelay: `${i * 90}ms` }} className="animate-fade-up flex gap-4 rounded-2xl border border-border bg-card p-5">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-emergency font-bold text-emergency-foreground">{i + 1}</span>
               <div><p className="font-semibold">{t}</p><p className="text-sm text-muted-foreground">{d}</p></div>
             </li>

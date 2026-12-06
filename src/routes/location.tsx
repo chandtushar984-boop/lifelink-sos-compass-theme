@@ -35,20 +35,26 @@ function LocationPage() {
         <div className="overflow-hidden rounded-3xl border border-border shadow-card lg:col-span-2">
           <iframe title="Sample location map" src={mapUrl} className="h-[420px] w-full" loading="lazy" />
         </div>
-        <div className="space-y-4">
+        <div className="animate-fade-up space-y-4" style={{ animationDelay: "90ms" }}>
           <div className="rounded-3xl bg-card p-6 shadow-card">
-            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-success"><Crosshair className="h-4 w-4" /> GPS active (sample)</p>
+            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-success">
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-success animate-gps-ping" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
+              </span>
+              <Crosshair className="h-4 w-4" /> GPS active (sample)
+            </p>
             <h3 className="mt-3 text-xl font-semibold">{loc.label}</h3>
             <p className="mt-2 font-mono text-sm text-muted-foreground">{coords}</p>
             <p className="text-sm text-muted-foreground">Accuracy {loc.accuracy}</p>
           </div>
-          <button onClick={copy} className="flex w-full items-center justify-center gap-2 rounded-full border border-border bg-card py-3 font-medium transition hover:bg-muted">
-            {copied ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />} {copied ? "Copied!" : "Copy coordinates"}
+          <button onClick={copy} className="flex w-full items-center justify-center gap-2 rounded-full border border-border bg-card py-3 font-medium transition hover:bg-muted active:scale-[0.98]">
+            {copied ? <Check className="h-4 w-4 animate-pop-in text-success" /> : <Copy className="h-4 w-4" />} {copied ? "Copied!" : "Copy coordinates"}
           </button>
-          <button onClick={() => setShared(true)} className="flex w-full items-center justify-center gap-2 rounded-full bg-emergency py-3 font-medium text-emergency-foreground transition hover:opacity-90">
+          <button onClick={() => setShared(true)} className="flex w-full items-center justify-center gap-2 rounded-full bg-emergency py-3 font-medium text-emergency-foreground transition hover:opacity-90 active:scale-[0.98]">
             <Share2 className="h-4 w-4" /> Share with contacts (demo)
           </button>
-          {shared && <p className="animate-fade-up rounded-2xl bg-accent p-4 text-sm text-accent-foreground">Location shared with 4 emergency contacts (demo — nothing was actually sent).</p>}
+          {shared && <p className="animate-pop-in rounded-2xl bg-accent p-4 text-sm text-accent-foreground">Location shared with 4 emergency contacts (demo — nothing was actually sent).</p>}
         </div>
       </section>
       <DemoNotice />

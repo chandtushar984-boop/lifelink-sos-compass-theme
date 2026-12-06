@@ -33,18 +33,18 @@ function NearbyPage() {
         <div className="flex flex-wrap gap-2">
           {filters.map((f) => (
             <button key={f} onClick={() => setFilter(f)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition ${filter === f ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-muted"}`}>
+              className={`rounded-full px-4 py-2 text-sm font-medium transition active:scale-95 ${filter === f ? "bg-primary text-primary-foreground shadow-sm" : "bg-secondary text-secondary-foreground hover:bg-muted"}`}>
               {f}
             </button>
           ))}
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {list.map((f: Facility) => {
+          {list.map((f: Facility, index) => {
             const Icon = icons[f.type];
             return (
-              <div key={f.name} className="animate-fade-up rounded-3xl border border-border bg-card p-6 shadow-card">
+              <div key={`${filter}-${f.name}`} style={{ animationDelay: `${index * 60}ms` }} className="group animate-fade-up rounded-3xl border border-border bg-card p-6 shadow-card">
                 <div className="flex items-start gap-4">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground"><Icon className="h-6 w-6" /></span>
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground transition duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground"><Icon className="h-6 w-6" /></span>
                   <div className="flex-1">
                     <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{f.type}</p>
                     <h3 className="text-lg font-semibold">{f.name}</h3>
@@ -54,10 +54,10 @@ function NearbyPage() {
                     </p>
                   </div>
                 </div>
-                <button onClick={() => setCalled(f.name)} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-primary py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90">
+                <button onClick={() => setCalled(f.name)} className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-primary py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">
                   <Phone className="h-4 w-4" /> Call {f.phone} (demo)
                 </button>
-                {called === f.name && <p className="mt-3 text-center text-sm text-accent-foreground">Demo only — no call was placed.</p>}
+                {called === f.name && <p className="mt-3 animate-pop-in text-center text-sm text-accent-foreground">Demo only — no call was placed.</p>}
               </div>
             );
           })}
